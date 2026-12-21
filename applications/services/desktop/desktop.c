@@ -1,3 +1,4 @@
+#include <gui/i18n.h>
 #include "desktop_i.h"
 
 #include <cli/cli_vcp.h>
@@ -380,6 +381,7 @@ static Desktop* desktop_alloc(void) {
     furi_pubsub_subscribe(loader_get_pubsub(desktop->loader), desktop_loader_callback, desktop);
 
     desktop->storage = furi_record_open(RECORD_STORAGE);
+    i18n_load();
     desktop->notification = furi_record_open(RECORD_NOTIFICATION);
     desktop->input_events_pubsub = furi_record_open(RECORD_INPUT_EVENTS);
 

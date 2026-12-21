@@ -6,7 +6,7 @@
 
 #define I18N_CONFIG_PATH INT_PATH(".lang")
 #define I18N_DICT_PATH   EXT_PATH("lang_ru.txt")
-#define I18N_MAX_BUF     8192
+#define I18N_MAX_BUF     32768
 
 static I18nLang i18n_current_lang = I18nLangEn;
 

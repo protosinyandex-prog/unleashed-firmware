@@ -1,4 +1,5 @@
 #include "canvas_i.h"
+#include "i18n.h"
 #include "canvas.h"
 #include "icon_animation_i.h"
 
@@ -122,7 +123,7 @@ size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
     size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
 
-    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+    if(canvas->fb.font == u8g2_font_5x7_t_cyrillic) {
         font_height += 1;
     }
 
@@ -163,15 +164,15 @@ void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
     u8g2_SetFontMode(&canvas->fb, 1);
     if(font == FontPrimary) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_helvB08_tr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_t_cyrillic);
     } else if(font == FontSecondary) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_haxrcorp4089_tr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_t_cyrillic);
     } else if(font == FontKeyboard) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_profont11_mr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_t_cyrillic);
     } else if(font == FontBigNumbers) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont22_tn);
     } else if(font == FontBatteryPercent) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_tr); //u8g2_font_micro_tr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_t_cyrillic); //u8g2_font_micro_tr);
     } else {
         furi_crash();
     }
@@ -186,9 +187,10 @@ void canvas_set_custom_u8g2_font(Canvas* canvas, const uint8_t* font) {
 void canvas_draw_str(Canvas* canvas, int32_t x, int32_t y, const char* str) {
     furi_check(canvas);
     if(!str) return;
+    str = i18n_tr(str);
     x += canvas->offset_x;
     y += canvas->offset_y;
-    u8g2_DrawUTF8(&canvas->fb, x, y, str);
+    u8g2_DrawUTF8(&canvas->fb, x, y, i18n_tr(str));
 }
 
 void canvas_draw_str_aligned(
@@ -231,12 +233,13 @@ void canvas_draw_str_aligned(
         break;
     }
 
-    u8g2_DrawUTF8(&canvas->fb, x, y, str);
+    u8g2_DrawUTF8(&canvas->fb, x, y, i18n_tr(str));
 }
 
 uint16_t canvas_string_width(Canvas* canvas, const char* str) {
     furi_check(canvas);
     if(!str) return 0;
+    str = i18n_tr(str);
     return u8g2_GetUTF8Width(&canvas->fb, str);
 }
 

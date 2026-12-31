@@ -1,4 +1,5 @@
 #include "system_settings.h"
+#include <gui/i18n.h>
 #include <loader/loader.h>
 #include <lib/toolbox/value_index.h>
 #include <locale/locale.h>
@@ -168,6 +169,18 @@ const char* const hand_mode[] = {
     "Lefty",
 };
 
+
+static const char* const language_text[] = {
+    "English",
+    "Russian",
+};
+
+static void language_changed(VariableItem* item) {
+    uint8_t index = variable_item_get_current_value_index(item);
+    variable_item_set_current_value_text(item, language_text[index]);
+    i18n_set_lang((I18nLang)index);
+}
+
 static void hand_orient_changed(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
     variable_item_set_current_value_text(item, hand_mode[index]);
@@ -227,6 +240,13 @@ SystemSettings* system_settings_alloc(void) {
     VariableItem* item;
     uint8_t value_index;
     app->var_item_list = variable_item_list_alloc();
+
+    i18n_load();
+    item = variable_item_list_add(
+        app->var_item_list, "Language", COUNT_OF(language_text), language_changed, app);
+    value_index = (uint8_t)i18n_get_lang();
+    variable_item_set_current_value_index(item, value_index);
+    variable_item_set_current_value_text(item, language_text[value_index]);
 
     item = variable_item_list_add(
         app->var_item_list, "Hand Orient", COUNT_OF(hand_mode), hand_orient_changed, app);
